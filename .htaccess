@@ -1,0 +1,26 @@
+public_html/.htaccess
+# منع تصفح المجلدات
+Options -Indexes
+
+# منع الوصول لملفات حساسة
+<FilesMatch "^(\.env|\.git|composer\.json|composer\.lock|package\.json|package-lock\.json|yarn\.lock)$">
+  Require all denied
+</FilesMatch>
+
+# منع الوصول لملفات النسخ الاحتياطي
+<FilesMatch "\.(bak|backup|old|sql|zip|tar|gz)$">
+  Require all denied
+</FilesMatch>
+
+# تفعيل بعض رؤوس الحماية
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "DENY"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+</IfModule>
+
+# سياسة محتوى مبدئية
+<IfModule mod_headers.c>
+  Header always set Content-Security-Policy "default-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'self';"
+</IfModule>
